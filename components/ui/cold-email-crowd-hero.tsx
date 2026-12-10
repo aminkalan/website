@@ -15,17 +15,17 @@ const PEEPS = ["381d6479-f5b5-49ca-82f3-474c87c62996", "9df39fca-20db-4273-bf7e-
 export type Reach = { tag: string; tc: "caution" | "route" | "plain"; signal: string; lab: string; line: string; rtag: string; rc: "caution" | "route" | "plain"; reply: string };
 
 const DEFAULT_DATA: Reach[] = [
-  { tag: "Hiring", tc: "caution", signal: "Linear is hiring 4 Account Executives", lab: "AI · First line", line: "Saw you’re adding four AEs this quarter —", rtag: "Interested", rc: "route", reply: "Timing is good — can you do Thursday at 2pm?" },
-  { tag: "Visitor", tc: "route", signal: "Someone from Ramp viewed /pricing 3×", lab: "AI · First line", line: "Noticed the team has been comparing plans —", rtag: "Question", rc: "plain", reply: "What does pricing look like for 3 seats?" },
-  { tag: "Funding", tc: "caution", signal: "Attio raised a $52M Series B", lab: "AI · Why now", line: "Fresh Series B, first SDRs", rtag: "Referral", rc: "caution", reply: "Please reach out to our Head of Growth" },
-  { tag: "Hiring", tc: "caution", signal: "Figma is hiring 24 Account Executives", lab: "Step 1 · Email", line: "Figma’s new AEs", rtag: "Interested", rc: "route", reply: "Can we do a demo next Tuesday?" },
+  { tag: "استخدام", tc: "caution", signal: "شرکت Linear در این فصل به‌دنبال جذب ۴ مدیر فروش است", lab: "هوش مصنوعی · جملهٔ آغازین", line: "دیدم این فصل به‌دنبال جذب چهار مدیر فروش هستید؛", rtag: "علاقه‌مندم", rc: "route", reply: "زمان‌بندی مناسبه؛ پنج‌شنبه ساعت ۲ جلسه داشته باشیم؟" },
+  { tag: "بازدید از سایت", tc: "route", signal: "یکی از اعضای تیم Ramp سه‌بار صفحهٔ قیمت‌گذاری را دیده است", lab: "هوش مصنوعی · جملهٔ آغازین", line: "متوجه شدم تیم‌تان در حال بررسی پلن‌هاست؛", rtag: "پرسش", rc: "plain", reply: "هزینهٔ سه کاربر چقدر می‌شود؟" },
+  { tag: "جذب سرمایه", tc: "caution", signal: "شرکت Attio دور سرمایه‌گذاری سری B به ارزش ۵۲ میلیون دلار را جذب کرد", lab: "هوش مصنوعی · چرا اکنون؟", line: "بعد از جذب سرمایهٔ سری B و شروع تشکیل تیم فروش،", rtag: "معرفی", rc: "caution", reply: "لطفاً با مدیر رشد ما در ارتباط باشید." },
+  { tag: "استخدام", tc: "caution", signal: "شرکت Figma به‌دنبال جذب ۲۴ مدیر فروش است", lab: "گام اول · ایمیل", line: "استخدام نیروهای جدید فروش در Figma،", rtag: "علاقه‌مندم", rc: "route", reply: "سه‌شنبهٔ آینده برای معرفی محصول وقت دارید؟" },
 ];
 
 const CSS = `
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap');
 .rch{--base:#f5f9f4;--c1:#b5d98c;--c2:#8cc5a6;--c3:#c6e4f1;--c4:#eef5e2;--ac:46,125,91;--route2:#256b4c;--tint:#e6f1eb;--rline:#cfe4d8;--route:rgb(var(--ac));--panel:#fff;--ink:#37352f;--ink2:#504e49;--muted:#6b6a65}
 .rch,.rch *{box-sizing:border-box}
-.rch{position:relative;width:100%;height:100vh;min-height:900px;overflow:hidden;background:var(--base);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.rch{position:relative;width:100%;height:100vh;min-height:900px;overflow:hidden;background:var(--base);color:var(--ink);font-family:"Vazirmatn",Tahoma,Arial,sans-serif;-webkit-font-smoothing:antialiased;direction:rtl}
 .rch a{color:inherit;text-decoration:none}
 .rch .bg{position:absolute;inset:0;overflow:hidden;background:var(--base)}
 .rch .bg i{position:absolute;border-radius:50%;filter:blur(80px);opacity:.18;will-change:transform}
@@ -53,13 +53,13 @@ const CSS = `
 .rch .btn.pri{border-color:transparent;background:var(--route);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 24px -10px rgba(var(--ac),.75)}
 .rch .btn.pri:hover{background:var(--route2);transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 16px 30px -10px rgba(var(--ac),.8)}
 .rch .hero{position:absolute;z-index:6;left:0;right:0;top:92px;text-align:center}
-.rch .kick{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.rch .kick{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink2)}
 .rch .kick i{width:6px;height:6px;border-radius:50%;background:var(--route);box-shadow:0 0 0 4px rgba(var(--ac),.16)}
-.rch h1{margin:18px 0 0;font-family:"Source Serif 4",ui-serif,Georgia,serif;font-size:88px;line-height:1.05;letter-spacing:-2.6px;font-weight:400}
+.rch h1{margin:18px 0 0;font-family:"Vazirmatn",Tahoma,Arial,sans-serif;font-size:clamp(58px,5.6vw,84px);line-height:1.28;letter-spacing:0;font-weight:600}
 .rch h1 .w{display:inline-block}
 .rch h1 em{font-style:italic;color:var(--route)}
 .rch .ph{position:relative;white-space:nowrap}
-.rch .ph::after{content:"";position:absolute;z-index:-1;left:-.04em;right:-.04em;bottom:.09em;height:.3em;border-radius:.08em;background:var(--rline);transform:scaleX(0);transform-origin:0 50%;opacity:0}
+.rch .ph::after{content:"";position:absolute;z-index:-1;left:-.04em;right:-.04em;bottom:.09em;height:.3em;border-radius:.08em;background:var(--rline);transform:scaleX(0);transform-origin:100% 50%;opacity:0}
 .rch .ph.hit::after{animation:rch-mark 1.8s cubic-bezier(.5,0,.2,1)}
 .rch .ph.lit::after{transform:none;opacity:1}
 @keyframes rch-mark{0%{transform:scaleX(0);opacity:1}28%{transform:scaleX(1);opacity:1}76%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
@@ -72,7 +72,7 @@ const CSS = `
 .rch .compose{position:absolute;z-index:5;left:50%;top:488px;pointer-events:none}
 .rch .cen{position:absolute;left:0;top:0;transform:translateX(-50%);width:max-content}
 .rch .cbox{display:flex;align-items:center;gap:8px;height:30px;padding:0 13px 0 5px;border-radius:999px;background:rgba(255,255,255,.92);border:1px solid rgba(55,53,47,.08);box-shadow:0 14px 30px -14px rgba(30,40,35,.4);font-size:13px;white-space:nowrap;transform:scale(0);transform-origin:50% 0}
-.rch .cbox .lab{height:20px;padding:0 8px;border-radius:999px;background:var(--tint);color:var(--route2);font:500 11px/20px "JetBrains Mono",ui-monospace,monospace}
+.rch .cbox .lab{height:20px;padding:0 8px;border-radius:999px;background:var(--tint);color:var(--route2);font:500 11px/20px "Vazirmatn",Tahoma,Arial,sans-serif}
 .rch .caret{width:1.5px;height:14px;margin-left:-6px;background:var(--route);animation:rch-blink 1s steps(1) infinite}
 @keyframes rch-blink{50%{opacity:0}}
 .rch .crowd{position:absolute;z-index:2;left:0;right:0;top:540px;height:360px;pointer-events:none}
@@ -92,8 +92,8 @@ const CSS = `
 .rch .tg.caution{color:#7a5a12;background:#fbf3db}
 .rch .tg.route{color:rgb(28,107,58);background:rgb(219,237,219)}
 .rch .tg.plain{color:rgb(75,74,71);background:rgb(239,239,237)}
-@media(max-width:800px){.rch{height:100svh;min-height:760px}.rch .nav .in{padding:0 20px}.rch .links{display:none}.rch .hero{top:104px;padding:0 20px}.rch h1{font-size:clamp(52px,9vw,72px);letter-spacing:-1.8px}.rch .lead{max-width:640px;font-size:16px}.rch .beacon{top:454px}.rch .compose{top:528px}.rch .crowd{top:570px;height:320px}.rch .ctas{flex-wrap:wrap}}
-@media(max-width:480px){.rch{min-height:720px}.rch .nav{height:64px}.rch .nav .in{padding:0 16px}.rch .brand{font-size:18px}.rch .acts{gap:2px}.rch .acts .btn{height:36px;padding:0 10px;font-size:13px}.rch .acts .ghost{display:none}.rch .hero{top:106px;padding:0 16px}.rch .kick{font-size:10px}.rch h1{font-size:clamp(44px,12vw,58px);letter-spacing:-1.4px}.rch .lead{margin-top:16px;font-size:14px;line-height:1.5}.rch .ctas{margin-top:20px;gap:8px}.rch .ctas .btn{height:42px;padding:0 13px;font-size:13px}.rch .beacon{top:520px;width:52px;height:52px;margin-left:-26px}.rch .btile{border-radius:16px}.rch .compose{top:584px}.rch .crowd{top:620px;height:300px}.rch .tip .tbox{max-width:calc(100vw - 24px);font-size:11px}}
+@media(max-width:800px){.rch{height:100svh;min-height:760px}.rch .nav .in{padding:0 20px}.rch .links{display:none}.rch .hero{top:104px;padding:0 20px}.rch h1{font-size:clamp(52px,9vw,72px);letter-spacing:0}.rch .lead{max-width:640px;font-size:16px}.rch .beacon{top:454px}.rch .compose{top:528px}.rch .crowd{top:570px;height:320px}.rch .ctas{flex-wrap:wrap}}
+@media(max-width:480px){.rch{min-height:720px}.rch .nav{height:64px}.rch .nav .in{padding:0 16px}.rch .brand{font-size:18px}.rch .acts{gap:2px}.rch .acts .btn{height:36px;padding:0 10px;font-size:13px}.rch .acts .ghost{display:none}.rch .hero{top:106px;padding:0 16px}.rch .kick{font-size:10px}.rch h1{font-size:clamp(44px,12vw,58px);letter-spacing:0}.rch .lead{margin-top:16px;font-size:14px;line-height:1.5}.rch .ctas{margin-top:20px;gap:8px}.rch .ctas .btn{height:42px;padding:0 13px;font-size:13px}.rch .beacon{top:520px;width:52px;height:52px;margin-left:-26px}.rch .btile{border-radius:16px}.rch .compose{top:584px}.rch .crowd{top:620px;height:300px}.rch .tip .tbox{max-width:calc(100vw - 24px);font-size:11px}}
 @media (prefers-reduced-motion:reduce){.rch *{animation:none!important;transition:none!important}}
 `;
 
@@ -283,14 +283,14 @@ export function ColdEmailCrowdHero({ brand = "Reachable", data = DEFAULT_DATA, c
       </div>
       <header className="nav"><div className="in">
         <a className="brand" href="#"><img src={LOGO} alt="" />{brand}</a>
-        <nav className="links"><a href="#">Signals</a><a href="#">Tables</a><a href="#">Campaigns</a><a href="#">Inbox</a><a href="#">Free tools</a><a href="#">Pricing</a></nav>
-        <div className="acts"><a className="btn ghost" href="#">Sign in</a><a className="btn pri" href="#">Start free</a></div>
+        <nav className="links" aria-label="ناوبری اصلی"><a href="#">سیگنال‌ها</a><a href="#">جدول‌ها</a><a href="#">کارزارها</a><a href="#">صندوق ورودی</a><a href="#">ابزارهای رایگان</a><a href="#">قیمت‌گذاری</a></nav>
+        <div className="acts"><a className="btn ghost" href="#">ورود</a><a className="btn pri" href="#">شروع رایگان</a></div>
       </div></header>
       <main className="hero">
-        <span className="kick"><i />Signal-led outbound</span>
-        <h1><span className="ph p1"><span className="w">Cold</span> <span className="w">emails</span></span> <span className="w">that</span> <span className="ph p2"><em><span className="w">get</span> <span className="w">replies.</span></em></span></h1>
-        <p className="lead">{brand} watches for buying signals, researches every account, writes a first line that cites the trigger, and runs the sequence from your own inboxes. One workspace instead of five tools.</p>
-        <div className="ctas"><a className="btn pri" href="#">Start free — 14 days, 300 credits</a><a className="btn" href="#">See how it works</a></div>
+        <span className="kick"><i />فروش بر پایهٔ سیگنال</span>
+        <h1><span className="ph p1"><span className="w">ایمیل‌های</span> <span className="w">سردی</span></span> <span className="w">که</span> <span className="ph p2"><em><span className="w">پاسخ</span> <span className="w">می‌گیرند.</span></em></span></h1>
+        <p className="lead"><bdi>{brand}</bdi> سیگنال‌های خرید را رصد می‌کند، دربارهٔ هر شرکت تحقیق می‌کند، جمله‌ای دقیق بر اساس نشانهٔ موجود می‌نویسد و توالی ایمیل‌ها را از صندوق‌های ورودی خودتان اجرا می‌کند. همه‌چیز در یک فضای کاری، نه پنج ابزار جداگانه.</p>
+        <div className="ctas"><a className="btn pri" href="#">شروع رایگان — ۱۴ روز و ۳۰۰ اعتبار</a><a className="btn" href="#">ببینید چطور کار می‌کند</a></div>
       </main>
       <div className="crowd" aria-hidden="true" />
       <canvas className="fx" aria-hidden="true" />
